@@ -43,11 +43,9 @@ Result will be a structure or an array of structure (other cases). The structure
      Geographical limit to filter the data. It can be Easting and/or Northing and/or Elevation values.
      The array need to be of one of the following format:
 
-       [xMax, xMin, yMax, yMin, zMax, zMin] or, [xMax, xMin, yMax, yMin]
-
-       [xMax, xMin], /XBOUND or [yMax, yMin], /YBOUND or [zMax, zMin], /ZBOUND
-
-       [zMax], /MAX, or [zMin], /MIN
+       [xMax, xMin, yMax, yMin, zMax, zMin] or, [xMax, xMin, yMax, yMin]  
+[xMax, xMin], /XBOUND or [yMax, yMin], /YBOUND or [zMax, zMin], /ZBOUND  
+[zMax], /MAX, or [zMin], /MIN
        
 * INDEX : in, optional, type=long
 
