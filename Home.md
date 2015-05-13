@@ -17,7 +17,7 @@ plsObj=plusewavestools(INPUTFILE="/path/to/plsfile")
 
 ###### Available keywords
 
-* INPUTFILE is the fully qualified path the the Pulsewaves PLS file.
+* INPUTFILE: is the fully qualified path the the Pulsewaves PLS file.
 
 * NO_HEADER: if set, the header will not be output on the console.
 
@@ -29,35 +29,40 @@ plsObj=plusewavestools(INPUTFILE="/path/to/plsfile")
 
 * LOGMODE set how much verbose Pulsewaves is. By default it will output everything to the console. It can be turn off or directed to a file. The available keywords are; QUIET|FILE. If FILE is setup then an additional LOG = '\path\to\file.log' needs to be provided. If no LOG keyword is provided, then a file named 'idl_console_output.log' will be created in the user directory.
 
-##### Linking the object to a LAS file
+##### Loading data into Pulsewaves
 
 ```idl
-lasObj.loadDataWithPath, inputFile = '/path/to/file.las' [,TILESIZE = TILESIZE] [,/TILEDATA] [,LOGMODE]
-```
-###### Available keywords
-
-* TILESIZE is will take a vector of floats values [xTileSize, yTileSize] that defines the size of the tiling in data unit.
-
-* TILEDATA is a keyword that enable the tilling right after linking the file to the object, if not TILESIZE is provided, then it will use the default size [300., 300.]. Note that might cause a problem if the data coordinates are in Degrees.
-
-* LOGMODE set how much verbose fleurdelas is. By default it will output everything to the console. It can be turn off or directed to a file. The available keywords are; QUIET|FILE. If FILE is setup then an additional LOG = '\path\to\file.log' needs to be provided. If no LOG keyword is provided, then a file named 'idl_console_output.log' will be created in the user directory.
-
-
-##### Loading data into fleurdelas and retrieve them
-
-```idl
-Result = lasObj.getData( [BOUNDINGBOX=BBOX] [,/MIN] [,/MAX] [,POINTNUMBER=INDEX] [,/ALL])
+Result = pls.readPulses( [BOUNDINGBOX=BBOX] [,/MIN] [,/MAX] [,POINTNUMBER=INDEX] [,/ALL])
 ```
 
-Result will be a structure (BBOX is a scalar) or an array of structure (other cases). The structure will correspond to the point format define by the LAS file standard.
+Result will be a structure or an array of structure (other cases). The structure will correspond to the point format define by the Pulse format define in the header.
 
 ###### Available keywords
 
-* BOUNDINGBOX is a keyword that will enable geographical and/or elevation filtering of the points cloud. The filtering process will adapt depending on the nature of BBOX. The possibilities are; [xMax, xMin, yMax, yMin, zMax, zMin], [zMax, zMin], [zMax] or [zMin]. If only one scalar is pass as BBOX, then complementary keyword; MIN|MAX, is required to specify what is the type of elevation cutoff is apply. If /MAX is setup, then all value greater true then zMax will be discard. If /MIN is setup, then all value lower true then zMin will be discard. **Note that the BBOX values need to match the data coordinates unit**.
-  
-* POINTNUMBER will accept a scalar, a pair of scalar or a array. The value passed to the keyword correspond to the index number of the points. Note that in the case of a pair of scalar, all the points within these two index number will be loaded. In the case of a vector, the index number can be either subsequent or random.
+* BOUNDINGBOX : in, optional, type=dblarr(6)
+     Geographical limit to filter the data. It can be Easting and/or Northing and/or Elevation values.
+     The array need to be of one of the following format:
+       [xMax, xMin, yMax, yMin, zMax, zMin] or, [xMax, xMin, yMax, yMin]
+       [xMax, xMin], /XBOUND or [yMax, yMin], /YBOUND or [zMax, zMin], /ZBOUND
+       [zMax], /MAX, or [zMin], /MIN
+       
+* INDEX : in, optional, type=long
+     INDEX can be either one point index (long) and range of continuous points [pointMinIndex, pointMaxIndex], or a collection of discrete points lonarr(n).
 
-* ALL will load all the points of the file
+* XBOUND, YBOUND or ZBOUND: in, optional, type=boolean
+     Set the axe to use (X,Y or Z) for the filtering
+
+* MAX : in, optional, type=boolean
+     Set the boundingBox value as the maximum (cutoff) elevation value. This is a required Keyword if the boundingBox has only one value.
+
+* MIN : in, optional, type=boolean
+     Set the boundingBox value as the minimum (cutoff) elevation value. This is a required Keyword if the boundingBox has only one value.
+
+* ALL : in, optional, type=boolean
+     If present, will return all the points of the PLS file.
+
+* NO_SAVE : in, optional, type=boolean
+     if set, the pulseBlock is not store in the object data member, but it's return to the caller.
 
 
 ##### Some examples
