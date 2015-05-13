@@ -39,33 +39,29 @@ Result will be a structure or an array of structure (other cases). The structure
 
 ###### Available keywords
 
-* BOUNDINGBOX : in, optional, type=dblarr(6)
-     Geographical limit to filter the data. It can be Easting and/or Northing and/or Elevation values.
-     The array need to be of one of the following format:
-
-       [xMax, xMin, yMax, yMin, zMax, zMin] or, [xMax, xMin, yMax, yMin]  
+* BOUNDINGBOX : in, optional, type=dblarr(6)  
+Geographical limit to filter the data. It can be Easting and/or Northing and/or Elevation values. The array need to be of one of the following format:  
+[xMax, xMin, yMax, yMin, zMax, zMin] or, [xMax, xMin, yMax, yMin]  
 [xMax, xMin], /XBOUND or [yMax, yMin], /YBOUND or [zMax, zMin], /ZBOUND  
 [zMax], /MAX, or [zMin], /MIN
        
-* INDEX : in, optional, type=long
+* INDEX : in, optional, type=long  
+INDEX can be either one point index (long) and range of continuous points [pointMinIndex, pointMaxIndex], or a collection of discrete points lonarr(n).
 
-     INDEX can be either one point index (long) and range of continuous points [pointMinIndex, pointMaxIndex], or a collection of discrete points lonarr(n).
+* XBOUND, YBOUND or ZBOUND: in, optional, type=boolean  
+Set the axe to use (X,Y or Z) for the filtering
 
-* XBOUND, YBOUND or ZBOUND: in, optional, type=boolean
+* MAX : in, optional, type=boolean  
+Set the boundingBox value as the maximum (cutoff) elevation value. This is a required Keyword if the boundingBox has only one value.
 
-     Set the axe to use (X,Y or Z) for the filtering
+* MIN : in, optional, type=boolean  
+Set the boundingBox value as the minimum (cutoff) elevation value. This is a required Keyword if the boundingBox has only one value.
 
-* MAX : in, optional, type=boolean
-     Set the boundingBox value as the maximum (cutoff) elevation value. This is a required Keyword if the boundingBox has only one value.
+* ALL : in, optional, type=boolean  
+If present, will return all the points of the PLS file.
 
-* MIN : in, optional, type=boolean
-     Set the boundingBox value as the minimum (cutoff) elevation value. This is a required Keyword if the boundingBox has only one value.
-
-* ALL : in, optional, type=boolean
-     If present, will return all the points of the PLS file.
-
-* NO_SAVE : in, optional, type=boolean
-     if set, the pulseBlock is not store in the object data member, but it's return to the caller.
+* NO_SAVE : in, optional, type=boolean  
+if set, the pulseBlock is not store in the object data member, but it's return to the caller.
 
 
 ##### Some examples
