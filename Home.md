@@ -11,8 +11,8 @@ Note that the use of Pulsewavestools is exactly the same as Pulsewaves. The only
 ##### Initialization of the object
 
 ```idl
-plsObj=plusewaves(INPUTFILE="/path/to/plsfile")
-plsObj=plusewavestools(INPUTFILE="/path/to/plsfile")
+plsObj=plusewaves(INPUTFILE="/path/to/plsfile" [,/NO_HEADER][,/NO_VLR][,/NO_AVLR][,/NO_GUI])
+plsObj=plusewavestools(INPUTFILE="/path/to/plsfile" [,/NO_HEADER][,/NO_VLR][,/NO_AVLR][,/NO_GUI])
 ```
 
 ###### Available keywords
@@ -62,45 +62,3 @@ If present, will return all the points of the PLS file.
 
 * NO_SAVE : in, optional, type=boolean  
 if set, the pulseBlock is not store in the object data member, but it's return to the caller.
-
-
-##### Some examples
-***
-
-To get all the points of the LAS file. Result is an array of structure (of LAS point)
-```idl
-Result = lasobj.getData(/ALL)
-```
-
-To get the 250th data point
-```idl
-pointData = lasobj.getData(pointNumber = 250)
-```
-
-To get the associated waveform, i.e. the 250th waveform (if the LAS version support waveforms)
-```idl
-wavefromData = lasobj.getWave()
-```
-
-To get a set of data points - 100th to 199th point - it could also be any index array with non-consecutive indexes.
-```idl
-index = indgen(100)+100
-pointsData = lasobj.getData(pointNumber = index)
-```
-
-To get data that lie into the bounding box define by the 4 elements array
-```idl
-pointsData = lasobj.getData(boundingBox=[486492.218750D, 486419.937500D, 239796.812500D, 239399.734375D])
-```
-
-To get data that are above 10 m and below 25 m
-```idl
-pointsData = lasobj.getData(boundingBox=[25.D, 10.D])
-```
-
-To remove all the points below elevation 0 m
-```idl
-pointsData = lasobj.getData(boundingBox=0., /MIN)
-```
-
-***
