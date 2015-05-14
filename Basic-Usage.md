@@ -1,14 +1,13 @@
-### Basic usage
+### Typical workflow for Pulsewaves
 
-The typical workflow for using Pulsewaves is the following.
 
-1. Pulsewaves or Pulsewavestools object is initialised. Pulsewaves is the mostly the reader/writer object that manipulates pls and wvs files. Pulsewavestools inherits all the functionalities of Pulsewaves but also offers some tools to further manipulates the data.
-2. Pulsewaves object reads all the information contained in the header as well as in the VLR and AVLR (f any).
-3. a pulsewaves::readPulses() call is perform to get some data into memory. At that point, further processing can be done to the data.
+1. Pulsewaves or Pulsewavestools object is initialised. Pulsewaves is the mostly the reader/writer object that manipulates pls and wvs files. Pulsewavestools inherits all the functionalities of Pulsewaves but also offers some tools to further manipulates the data.  
+2. Pulsewaves object reads all the information contained in the header as well as in the VLR and AVLR (if any).  
+3. A pulsewaves::readPulses() call is perform to get some data into memory. At that point, further processing can be done to the data.  
 
 Note that the use of Pulsewavestools is exactly the same as Pulsewaves. The only difference is the fact that Pulsewaves is a bare reader/writer, whereas Pulsewavestools also offers tools to filter and process some data.
 
-##### Initialization of the object
+##### Initialization of the Pulsewaves/Pulsewavestools object
 
 ```idl
 plsObj=plusewaves(INPUTFILE="/path/to/plsfile" [,/NO_HEADER][,/NO_VLR][,/NO_AVLR][,/NO_GUI])
@@ -32,7 +31,7 @@ plsObj=plusewavestools(INPUTFILE="/path/to/plsfile" [,/NO_HEADER][,/NO_VLR][,/NO
 ##### Loading data into Pulsewaves
 
 ```idl
-Result = pls.readPulses( [BOUNDINGBOX=BBOX] [,/MIN] [,/MAX] [,POINTNUMBER=INDEX] [,/ALL])
+Result = pls.readPulses( [BOUNDINGBOX = BOUNDINGBOX] [,/MIN] [,/MAX] [,INDEX = INDEX] [,/ALL])
 ```
 
 Result will be a structure or an array of structure (other cases). The structure will correspond to the point format define by the Pulse format define in the header.
